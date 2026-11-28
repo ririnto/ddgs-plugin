@@ -4,14 +4,19 @@ Search the web and extract page content through the upstream [DDGS](https://gith
 
 ## Runtime
 
-The launcher requires a POSIX `sh` on the host application's `PATH`.
-If the launcher finds a `ddgs` executable on that `PATH`, it runs `ddgs mcp`.
-Install DDGS with the `mcp` extra to use a local installation.
+The plugin runs `ddgs mcp` when it finds a `ddgs` executable on the host application's `PATH`.
+Install DDGS with the `mcp` extra to use this path.
 A failure to run the installed DDGS ends the launch.
 
-If there is no `ddgs` executable on `PATH`, the launcher runs `uvx --from 'ddgs[mcp]' --with pip-system-certs ddgs mcp`.
-This path requires uv 0.11.0 or later with `uvx` on the host application's `PATH` and a Python version supported by DDGS.
-It uses the operating system certificate store for package downloads and HTTPS requests.
+Claude Code and Cursor use `python3 launch-ddgs.py` with the script path resolved from the installed plugin root.
+Put Python 3.10 or later on the host application's `PATH`.
+When `ddgs` is absent, the script uses `uv run` to install its inline dependencies in an isolated environment and start the DDGS MCP server.
+
+The native Codex manifest uses POSIX `sh` on the host application's `PATH`.
+When `ddgs` is absent, Codex runs `uvx --from 'ddgs[mcp]' --with pip-system-certs ddgs mcp`.
+
+For either fallback, put uv 0.11.0 or later on the host application's `PATH`, with `uv` for Claude Code and Cursor or `uvx` for Codex.
+The fallback uses system certificates for uv downloads and includes `pip-system-certs` for Python's SSL context.
 
 Try `search_text` for a web search or `extract_content` to read a URL.
 
