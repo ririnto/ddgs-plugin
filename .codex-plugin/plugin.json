@@ -1,6 +1,6 @@
 {
   "name": "ddgs-plugin",
-  "version": "2026.11.19.01",
+  "version": "2026.11.29-1",
   "description": "DDGS web search and content extraction MCP tools.",
   "author": {
     "name": "ririnto"
@@ -8,14 +8,10 @@
   "license": "MIT",
   "mcpServers": {
     "ddgs": {
-      "command": "uvx",
+      "command": "sh",
       "args": [
-        "--from",
-        "ddgs[mcp]",
-        "--with",
-        "pip-system-certs",
-        "ddgs",
-        "mcp"
+        "-c",
+        "set -- \"$(unset -f ddgs; command -v ddgs 2>/dev/null)\"; if [ -f \"$1\" ] && [ -x \"$1\" ]; then exec \"$1\" mcp; else exec uvx --from 'ddgs[mcp]' --with pip-system-certs ddgs mcp; fi"
       ],
       "type": "stdio",
       "env": {

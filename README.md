@@ -4,7 +4,15 @@ Search the web and extract page content through the upstream [DDGS](https://gith
 
 ## Runtime
 
-Install uv 0.11.0 or later with `uvx` on PATH and a Python version supported by DDGS. The plugin runs `uvx --from "ddgs[mcp]" --with pip-system-certs ddgs mcp`. It uses the operating system certificate store for package downloads and HTTPS requests.
+The launcher requires a POSIX `sh` on the host application's `PATH`.
+If the launcher finds a `ddgs` executable on that `PATH`, it runs `ddgs mcp`.
+Install DDGS with the `mcp` extra to use a local installation.
+A failure to run the installed DDGS ends the launch.
+
+If there is no `ddgs` executable on `PATH`, the launcher runs `uvx --from 'ddgs[mcp]' --with pip-system-certs ddgs mcp`.
+This path requires uv 0.11.0 or later with `uvx` on the host application's `PATH` and a Python version supported by DDGS.
+It uses the operating system certificate store for package downloads and HTTPS requests.
+
 Try `search_text` for a web search or `extract_content` to read a URL.
 
 ## Install
