@@ -1,7 +1,7 @@
 {
   "name": "ddgs-plugin",
   "displayName": "DDGS MCP",
-  "version": "2026.11.29-2",
+  "version": "2026.11.29-3",
   "description": "DDGS web search and content extraction MCP tools.",
   "author": {
     "name": "ririnto"
@@ -11,7 +11,7 @@
     "ddgs": {
       "command": "python3",
       "args": [
-        "${CURSOR_PLUGIN_ROOT}/launch-ddgs.py"
+        "${CURSOR_PLUGIN_ROOT}/mcp.py"
       ],
       "type": "stdio",
       "env": {

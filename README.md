@@ -8,7 +8,7 @@ The plugin runs `ddgs mcp` when it finds a `ddgs` executable on the host applica
 Install DDGS with the `mcp` extra to use this path.
 A failure to run the installed DDGS ends the launch.
 
-Claude Code and Cursor use `python3 launch-ddgs.py` with the script path resolved from the installed plugin root.
+Claude Code and Cursor use `python3 mcp.py` with the script path resolved from the installed plugin root.
 Put Python 3.10 or later on the host application's `PATH`.
 When `ddgs` is absent, the script uses `uv run` to install its inline dependencies in an isolated environment and start the DDGS MCP server.
 
